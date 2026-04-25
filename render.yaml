@@ -6,8 +6,9 @@ services:
     buildCommand: npm install
     startCommand: npm run api:prod
     autoDeploy: true
-  - type: static
+  - type: web
     name: subscription-payments-manager-web
+    runtime: static
     buildCommand: npm install && npm run build
     staticPublishPath: dist/subscription-payments-manager/browser
     autoDeploy: true
