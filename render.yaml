@@ -6,3 +6,12 @@ services:
     buildCommand: npm install
     startCommand: npm run api:prod
     autoDeploy: true
+  - type: static
+    name: subscription-payments-manager-web
+    buildCommand: npm install && npm run build
+    staticPublishPath: dist/subscription-payments-manager/browser
+    autoDeploy: true
+    routes:
+      - type: rewrite
+        source: /*
+        destination: /index.html
